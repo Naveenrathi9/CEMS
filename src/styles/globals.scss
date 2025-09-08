@@ -1,0 +1,120 @@
+/* Begin core files */
+@use "vendors/bootstrap.min";
+@use "custom/core/variables" as *;
+@use "custom/core/mixins" as *;
+@use "custom/core/typography";
+/* End core files */
+
+/* Begin helper files */
+@use "custom/helpers/basics";
+@use "custom/helpers/buttons";
+/* End helper files */
+
+/* Begin layout files */
+@use "custom/layout/header";
+@use "custom/layout/footer";
+@use "custom/layout/layout";
+//@use 'custom/layout/sidebar';
+@use "custom/layout/dashheader";
+
+@use "custom/components/_partials/boxContainer";
+@use "custom/components/_partials/navigation";
+@use "custom/components/_partials/pagination";
+@use "custom/components/_partials/accordion";
+@use "custom/components/basic/basic";
+@use "custom/components/heading/heading";
+@use "custom/components/generic-content/gc";
+@use "custom/components/table/table";
+@use "custom/components/form/form";
+
+/* End layout files */
+.bg-custom-warning {
+  background-color: #f57921 !important;
+  color: var(--white) !important;
+}
+.bg-custom-success {
+  background-color: #4fb748 !important;
+  color: var(--white) !important;
+  transition: background-color 0.3s ease; /* smooth effect */
+}
+
+.bg-custom-success:hover {
+  background-color: #3da13a !important; /* darker green on hover */
+  color: var(--white) !important; /* keep text white */
+}
+
+.table-light {
+  --bs-table-color: #fff;
+  --bs-table-bg: #476182;
+  --bs-table-border-color: #c6c7c8;
+  --bs-table-striped-bg: #ecedee;
+  --bs-table-striped-color: #000;
+  --bs-table-active-bg: #dfe0e1;
+  --bs-table-active-color: #000;
+  --bs-table-hover-bg: #e5e6e7;
+  --bs-table-hover-color: #000;
+  color: var(--bs-table-color);
+  border-color: var(--bs-table-border-color);
+}
+
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #f67823;
+  --bs-btn-border-color: #f67823;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #eb711e;
+  --bs-btn-hover-border-color: #f67823;
+  --bs-btn-focus-shadow-rgb: 49, 132, 253;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #0a58ca;
+  --bs-btn-active-border-color: #0a53be;
+  --bs-btn-active-shadow: inset 0 3px 5px #00000020;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #0d6efd;
+  --bs-btn-disabled-border-color: #0d6efd;
+}
+
+.animated-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.animated-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.admin-mainContainer {
+  &.sidebar_collapsed {
+    .admin-mainContainer_panel {
+      @include mq(tablet-wide) {
+        @include calc(width, "100% - 102px");
+        margin-left: 102px;
+      }
+    }
+    .fixedPanel {
+      width: calc(100% - 0px);
+      margin-left: 0px;
+    }
+    .admin-sidebar {
+      .admin-sidebar_arrowIcon {
+        svg {
+          @include size(25px);
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          color: var(--white);
+          transform: translate(-50%, -50%);
+        }
+      }
+    }
+  }
+}
+
+.sidebar_collapsed {
+  .admin-mainContainer_panel {
+    .admin-mainContainer_container {
+      padding-left: 40px;
+    }
+  }
+}
